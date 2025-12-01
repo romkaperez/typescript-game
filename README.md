@@ -48,3 +48,19 @@ npm run dev
 - Webpack Dev Server с горячей перезагрузкой
 - Source maps для удобной отладки
 - Поддержка DOM API типов
+
+## Изображения и ассеты
+
+- Поместите изображения в папку `src/assets` (или любую другую внутри `src`).
+- В TypeScript файлах импортируйте их как модули, например:
+
+```ts
+import logo from './assets/logo.svg';
+
+const img = document.createElement('img');
+img.src = logo;
+document.body.appendChild(img);
+```
+
+- Webpack настроен так, чтобы инлайнить маленькие файлы (<= 8kb) и эмитить большие в `dist/assets`.
+

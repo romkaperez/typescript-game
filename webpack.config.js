@@ -15,6 +15,18 @@ module.exports = {
         use: 'ts-loader',
         exclude: /node_modules/,
       },
+      {
+        test: /\.(png|jpe?g|gif|svg)$/i,
+        type: 'asset',
+        parser: {
+          dataUrlCondition: {
+            maxSize: 8 * 1024, // inline files <= 8kb
+          },
+        },
+        generator: {
+          filename: 'assets/[name][hash][ext]'
+        }
+      },
     ],
   },
   resolve: {

@@ -1,27 +1,32 @@
-class Counter {
-  private count: number = 0;
-  private button: HTMLButtonElement;
-  private display: HTMLElement;
+import berries from './assets/berries.png';
+import grass from './assets/grass.jpg';
 
-  constructor() {
-    this.button = document.getElementById('clickButton') as HTMLButtonElement;
-    this.display = document.getElementById('counter') as HTMLElement;
-
-    this.button.addEventListener('click', () => this.increment());
-  }
-
-  private increment(): void {
-    this.count++;
-    this.updateDisplay();
-  }
-
-  private updateDisplay(): void {
-    this.display.textContent = `Клики: ${this.count}`;
-  }
+function drawImage(context: CanvasRenderingContext2D, imgSrc: string, x: number, y: number, size: number) {
+  const image = new Image();
+  image.src = imgSrc;
+  image.onload = () => {
+    context.drawImage(image, x, y, size, size);
+  };
 }
 
 // Инициализация приложения
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('TypeScript приложение загружено!');
-  new Counter();
+
+  // Пример использования изображения, импортированного через Webpack
+  const app = document.getElementById('app') as HTMLCanvasElement;
+  const context = app.getContext('2d');
+
+  if (!context) {
+    return;
+  }
+
+  const berrySize = 64;
+
+  drawImage(context, grass, 0, 0, app.width);
+
+  for (let i = 0; i < 10; i++) {
+    const randomX = Math.random() * (app.width - berrySize);
+    const randomY = Math.random() * (app.height - berrySize);
+    drawImage(context, berries, randomX, randomY, berrySize);
+  }
 });
